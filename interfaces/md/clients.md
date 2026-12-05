@@ -749,9 +749,14 @@ were broadcast through `bs`, relayed to the miner and confirmed. In Core
 RPC mode Nunchuk keeps its wallets in the node, which requires
 bitcoind's wallet methods.
 
-Nunchuk sends batched requests only to servers it knows by name, and
-`bs` is not yet among them:
-[nunchuk-io/libnunchuk#54](https://github.com/nunchuk-io/libnunchuk/pull/54).
+Nunchuk sends batched requests only to servers it knows by name. Desktop
+2.9.6 does not know `bs` and sends one request at a time. libnunchuk
+recognizes `bs` since
+[nunchuk-io/libnunchuk#54](https://github.com/nunchuk-io/libnunchuk/pull/54),
+which is not yet in a release. With libnunchuk main (8e64806), the same
+mainnet sync sent `bs` 106 messages, 90 of them batches, as many
+batches as to Nunchuk's own server, and the results were the same over TCP
+and TLS.
 
 On regtest, a wallet sent a payment and raised its fee with Nunchuk's
 replace function, and Bitcoin Core paid a second wallet and raised that
