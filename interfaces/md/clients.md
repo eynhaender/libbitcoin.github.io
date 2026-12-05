@@ -771,6 +771,15 @@ detects a conflict only once one side confirms. `bs` then reported both sides of
 [nunchuk-io/libnunchuk#58](https://github.com/nunchuk-io/libnunchuk/issues/58)).
 Once the replacements confirmed, the wallets were correct.
 
+With `bs` presenting one outcome of each conflict, the default, the
+same test with desktop 2.9.6 and with libnunchuk main showed only the
+replacements in the wallets restored from their seeds, with the correct
+balances, and send max spent one side. The receiving wallet, which had
+synced the payment before its fee was raised, still listed both and
+counted 0.6 BTC unconfirmed: `bs` reported only the replacement from
+then on, and Nunchuk keeps a pending transaction the server no longer
+reports.
+
 ### ord
 
 **Status:** blocked on bitcoind JSON-RPC by chunked responses. `ord
